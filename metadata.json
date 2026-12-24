@@ -1,0 +1,6 @@
+{
+  "name": "Shaan Unisex Salon",
+  "description": "Luxury obsidian-and-gold digital storefront, bridal & grooming package showcase, bilingual Hinglish/English booking experience, WhatsApp concierge, and AI style consultant for Shaan Unisex Salon in Mumbra, Thane (Mumbai).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
