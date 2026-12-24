@@ -140,7 +140,7 @@ export function AiConsultantSection({
       {/* Subtle Ambient Gold Bloom */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-1/2 -translate-y-1/2 w-[540px] h-[540px] rounded-full gold-glow-bg blur-3xl opacity-60"
+        className="pointer-events-none absolute -right-40 top-1/2 -translate-y-1/2 w-[540px] h-[540px] rounded-full gold-glow-bg opacity-70"
       />
 
       <div className="relative max-w-7xl mx-auto px-5 sm:px-8">

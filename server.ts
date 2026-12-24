@@ -110,7 +110,7 @@ ${typeof catalogSummary === "string" && catalogSummary.trim() ? catalogSummary.t
       input: inputSteps,
       system_instruction: systemInstruction,
       generation_config: {
-        thinking_level: "low",
+        thinking_level: "minimal",
       },
       store: false,
     });
@@ -178,7 +178,14 @@ async function setupVite() {
     console.log("Vite development middleware mounted.");
   } else {
     const distPath = path.join(process.cwd(), "dist");
-    app.use(express.static(distPath));
+    app.use(
+      "/assets",
+      express.static(path.join(distPath, "assets"), {
+        maxAge: "1y",
+        immutable: true,
+      })
+    );
+    app.use(express.static(distPath, { maxAge: "1h" }));
     app.get("*", (_req, res) => {
       res.sendFile(path.join(distPath, "index.html"));
     });

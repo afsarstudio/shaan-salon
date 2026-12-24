@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, lazy, Suspense } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
   Menu,
@@ -39,10 +39,15 @@ import {
   writeStorage,
 } from "./utils/format";
 import { SalonImage } from "./components/SalonImage";
-import { BookingModal } from "./components/BookingModal";
 import { AiConsultantSection } from "./components/AiConsultantSection";
 import { VisitMumbraSection } from "./components/VisitMumbraSection";
-import { DemoCustomizerDrawer } from "./components/DemoCustomizerDrawer";
+
+const BookingModal = lazy(() =>
+  import("./components/BookingModal").then((m) => ({ default: m.BookingModal }))
+);
+const DemoCustomizerDrawer = lazy(() =>
+  import("./components/DemoCustomizerDrawer").then((m) => ({ default: m.DemoCustomizerDrawer }))
+);
 
 const STORAGE_KEYS = {
   lang: "shaan_mumbra_lang_v1",
@@ -294,21 +299,17 @@ export default function App() {
       <main id="top">
         {/* Full-Bleed Cinematic Hero */}
         <section className="relative min-h-[90svh] flex flex-col justify-end overflow-hidden pt-28 pb-8 lg:pb-12">
-          {/* Edge-to-Edge Backdrop Image with Gentle Settle */}
-          <motion.div
-            initial={{ scale: 1.06 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute inset-0"
-          >
+          {/* Edge-to-Edge Backdrop Image */}
+          <div className="absolute inset-0">
             <SalonImage
               src={HERO_IMAGE}
               alt={`${shopConfig.name} ultra-luxury obsidian and gold interior in Mumbra, Mumbai`}
               fallbackTitle={shopConfig.name}
               loading="eager"
+              fetchPriority="high"
               className="w-full h-full object-cover object-center"
             />
-          </motion.div>
+          </div>
 
           {/* Layered Editorial Scrims for Razor-Sharp Legibility */}
           <div
@@ -322,19 +323,13 @@ export default function App() {
 
           <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8">
             <div className="max-w-3xl">
-              {/* Location + Sliding Bilingual Switch */}
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="flex flex-wrap items-center gap-4 mb-6"
-              >
+              <div className="flex flex-wrap items-center gap-4 mb-6">
                 <p className="text-xs sm:text-sm text-[#F0D8A3] tracking-wide font-medium">
                   {copy.hero.kicker}
                 </p>
                 <span aria-hidden="true" className="hidden sm:inline text-white/25">·</span>
                 <div
-                  className="inline-flex items-center p-0.5 rounded-full bg-black/55 border border-white/15 backdrop-blur-md"
+                  className="inline-flex items-center p-0.5 rounded-full bg-black/65 border border-white/15"
                   role="group"
                   aria-label="Language switch"
                 >
@@ -361,14 +356,9 @@ export default function App() {
                     );
                   })}
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.08 }}
-                className="font-display text-[clamp(2.6rem,5.4vw,4.75rem)] font-medium leading-[1.03] tracking-[-0.03em] text-[#F6F3EC] text-balance"
-              >
+              <h1 className="font-display text-[clamp(2.6rem,5.4vw,4.75rem)] font-medium leading-[1.03] tracking-[-0.03em] text-[#F6F3EC] text-balance">
                 {language === "hinglish" ? (
                   <>
                     Mumbra ka sabse{" "}
@@ -386,23 +376,13 @@ export default function App() {
                     luxury.
                   </>
                 )}
-              </motion.h1>
+              </h1>
 
-              <motion.p
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.16 }}
-                className="text-base sm:text-lg text-[#D6D1C7]/90 leading-relaxed mt-6 max-w-xl"
-              >
+              <p className="text-base sm:text-lg text-[#D6D1C7]/90 leading-relaxed mt-6 max-w-xl">
                 {copy.hero.subheadline}
-              </motion.p>
+              </p>
 
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.24 }}
-                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mt-9"
-              >
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mt-9">
                 <button
                   type="button"
                   onClick={() => openBooking(null)}
@@ -415,21 +395,16 @@ export default function App() {
                   href={generalWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-sm font-medium bg-white/[0.08] border border-white/15 backdrop-blur-md text-[#F6F3EC] hover:bg-white/[0.14] hover:border-[#DFBA73]/50 transition-all whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-sm font-medium bg-black/55 border border-white/15 text-[#F6F3EC] hover:bg-white/[0.12] hover:border-[#DFBA73]/50 transition-all whitespace-nowrap"
                 >
                   <MessageCircle className="w-4 h-4 text-[#DFBA73]" />
                   {copy.hero.secondaryCta}
                 </a>
-              </motion.div>
+              </div>
             </div>
 
-            {/* Frosted Full-Width Proof Dock */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.32 }}
-              className="mt-14 lg:mt-16 rounded-3xl glass-card grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08]"
-            >
+            {/* Proof Dock */}
+            <div className="mt-14 lg:mt-16 rounded-3xl glass-card grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08]">
               {copy.hero.stats.map((stat) => (
                 <div key={stat.label} className="px-6 py-5 flex flex-col">
                   <p className="font-mono text-xl sm:text-2xl font-medium text-[#F0D8A3] tabular-nums">
@@ -438,7 +413,7 @@ export default function App() {
                   <p className="text-xs text-[#B5AFA5] mt-1">{stat.label}</p>
                 </div>
               ))}
-            </motion.div>
+            </div>
           </div>
         </section>
 
@@ -514,20 +489,15 @@ export default function App() {
                       : `Hello ${shopConfig.name}, I would like to book "${svc.name.en}" (${formatINR(svc.price)}).`;
 
                   return (
-                    <motion.article
-                      layout
-                      initial={{ opacity: 0, y: 18 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: "some" }}
-                      transition={{ duration: 0.35, delay: (idx % 4) * 0.05 }}
+                    <article
                       key={svc.id}
-                      className="group relative rounded-3xl overflow-hidden aspect-[4/5] bg-[#111114] border border-white/[0.08] hover:border-[#DFBA73]/45 transition-all duration-300 flex flex-col justify-end"
+                      className="group relative rounded-3xl overflow-hidden aspect-[4/5] bg-[#111114] border border-white/[0.08] hover:border-[#DFBA73]/45 transition-colors duration-200 flex flex-col justify-end"
                     >
                       <SalonImage
                         src={svc.image}
                         alt={svc.imageAlt}
                         fallbackTitle={svc.name[language]}
-                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                       />
                       <div
                         aria-hidden="true"
@@ -575,13 +545,13 @@ export default function App() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`WhatsApp about ${svc.name[language]}`}
-                            className="w-10 h-10 rounded-full bg-black/55 backdrop-blur-md border border-white/15 hover:border-[#DFBA73] flex items-center justify-center text-[#DFBA73] transition-colors shrink-0"
+                            className="w-10 h-10 rounded-full bg-black/70 border border-white/15 hover:border-[#DFBA73] flex items-center justify-center text-[#DFBA73] transition-colors shrink-0"
                           >
                             <MessageCircle className="w-4 h-4" />
                           </a>
                         </div>
                       </div>
-                    </motion.article>
+                    </article>
                   );
                 })}
               </div>
@@ -593,7 +563,7 @@ export default function App() {
         <section id="packages" className="relative py-24 lg:py-32">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-0 w-[820px] h-[380px] rounded-full gold-glow-bg blur-3xl opacity-45"
+            className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-0 w-[820px] h-[380px] rounded-full gold-glow-bg opacity-65"
           />
           <div className="relative max-w-7xl mx-auto px-5 sm:px-8">
             <div className="max-w-2xl mb-12">
@@ -953,38 +923,46 @@ export default function App() {
         </button>
       </div>
 
-      {/* 3-Step Booking Modal */}
-      <BookingModal
-        isOpen={isBookingOpen}
-        onClose={() => setIsBookingOpen(false)}
-        language={language}
-        shopConfig={shopConfig}
-        services={services}
-        packages={packages}
-        initialSelection={bookingSelection}
-        onBookingCreated={handleBookingCreated}
-      />
+      {/* Lazy-loaded 3-Step Booking Modal */}
+      {isBookingOpen && (
+        <Suspense fallback={null}>
+          <BookingModal
+            isOpen={isBookingOpen}
+            onClose={() => setIsBookingOpen(false)}
+            language={language}
+            shopConfig={shopConfig}
+            services={services}
+            packages={packages}
+            initialSelection={bookingSelection}
+            onBookingCreated={handleBookingCreated}
+          />
+        </Suspense>
+      )}
 
-      {/* Live Demo Customizer Drawer */}
-      <DemoCustomizerDrawer
-        isOpen={isCustomizerOpen}
-        onClose={() => setIsCustomizerOpen(false)}
-        language={language}
-        shopConfig={shopConfig}
-        onUpdateShopConfig={setShopConfig}
-        services={services}
-        onUpdateServicePrice={(id, price) =>
-          setServicePrices((prev) => ({ ...prev, [id]: price }))
-        }
-        packages={packages}
-        onUpdatePackagePrice={(id, offerPrice) =>
-          setPackagePrices((prev) => ({ ...prev, [id]: offerPrice }))
-        }
-        bookings={bookings}
-        onUpdateBookingStatus={handleUpdateBookingStatus}
-        onDeleteBooking={handleDeleteBooking}
-        onResetAll={handleResetAll}
-      />
+      {/* Lazy-loaded Live Demo Customizer Drawer */}
+      {isCustomizerOpen && (
+        <Suspense fallback={null}>
+          <DemoCustomizerDrawer
+            isOpen={isCustomizerOpen}
+            onClose={() => setIsCustomizerOpen(false)}
+            language={language}
+            shopConfig={shopConfig}
+            onUpdateShopConfig={setShopConfig}
+            services={services}
+            onUpdateServicePrice={(id, price) =>
+              setServicePrices((prev) => ({ ...prev, [id]: price }))
+            }
+            packages={packages}
+            onUpdatePackagePrice={(id, offerPrice) =>
+              setPackagePrices((prev) => ({ ...prev, [id]: offerPrice }))
+            }
+            bookings={bookings}
+            onUpdateBookingStatus={handleUpdateBookingStatus}
+            onDeleteBooking={handleDeleteBooking}
+            onResetAll={handleResetAll}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }
