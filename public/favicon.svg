@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Shaan Unisex Salon">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6E5BE"/>
+      <stop offset="50%" stop-color="#DFBA73"/>
+      <stop offset="100%" stop-color="#B8893D"/>
+    </linearGradient>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141418"/>
+      <stop offset="100%" stop-color="#060607"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-width="2.2"/>
+  <rect x="7" y="7" width="50" height="50" rx="12" fill="none" stroke="#DFBA73" stroke-opacity="0.22" stroke-width="0.9"/>
+  <text
+    x="32"
+    y="44"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-style="italic"
+    font-weight="600"
+    font-size="37"
+    fill="url(#goldGrad)"
+  >S</text>
+  <circle cx="46" cy="18" r="2.2" fill="#F0D8A3"/>
+</svg>
