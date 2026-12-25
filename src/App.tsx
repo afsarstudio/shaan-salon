@@ -418,9 +418,9 @@ export default function App() {
         </section>
 
         {/* Modern Visual-First Services Grid */}
-        <section id="services" className="relative py-24 lg:py-32">
+        <section id="services" className="relative py-12 lg:py-16">
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-9">
               <div className="max-w-2xl">
                 <p className="text-xs font-medium text-[#DFBA73] tracking-wide mb-4">
                   {copy.services.kicker}
@@ -560,13 +560,13 @@ export default function App() {
         </section>
 
         {/* Asymmetric Bridal, Groom & Combo Bento Showcase */}
-        <section id="packages" className="relative py-24 lg:py-32">
+        <section id="packages" className="relative py-12 lg:py-16 border-t border-white/[0.06]">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-0 w-[820px] h-[380px] rounded-full gold-glow-bg opacity-65"
+            className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-0 w-[820px] h-[340px] rounded-full gold-glow-bg opacity-60"
           />
           <div className="relative max-w-7xl mx-auto px-5 sm:px-8">
-            <div className="max-w-2xl mb-12">
+            <div className="max-w-2xl mb-9">
               <p className="text-xs font-medium text-[#DFBA73] tracking-wide mb-4">
                 {copy.packages.kicker}
               </p>
@@ -795,9 +795,9 @@ export default function App() {
         />
 
         {/* Local Mumbra Reviews */}
-        <section id="reviews" className="py-24 lg:py-32">
+        <section id="reviews" className="py-12 lg:py-16 border-t border-white/[0.06]">
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
-            <div className="max-w-xl mb-12">
+            <div className="max-w-xl mb-9">
               <p className="text-xs font-medium text-[#DFBA73] tracking-wide mb-4">
                 {copy.reviews.kicker}
               </p>

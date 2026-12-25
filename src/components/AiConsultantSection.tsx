@@ -136,7 +136,7 @@ export function AiConsultantSection({
   };
 
   return (
-    <section id="ai-stylist" className="relative py-24 lg:py-32 overflow-hidden">
+    <section id="ai-stylist" className="relative py-12 lg:py-16 border-t border-white/[0.06] overflow-hidden">
       {/* Subtle Ambient Gold Bloom */}
       <div
         aria-hidden="true"

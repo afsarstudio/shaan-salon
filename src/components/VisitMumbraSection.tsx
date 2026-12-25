@@ -34,7 +34,7 @@ export function VisitMumbraSection({ language, shopConfig }: VisitMumbraSectionP
   );
 
   return (
-    <section id="visit" className="relative py-24 lg:py-32">
+    <section id="visit" className="relative py-12 lg:py-16 border-t border-white/[0.06]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
