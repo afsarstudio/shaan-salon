@@ -77,6 +77,12 @@ export default function App() {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
+    if (typeof window !== "undefined" && !window.location.hash) {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
     setShopConfig({ ...DEFAULT_SHOP_CONFIG, ...readStorage<Partial<ShopConfig>>(STORAGE_KEYS.shop, {}) });
     setServicePrices(readStorage<Record<string, number>>(STORAGE_KEYS.servicePrices, {}));
     setPackagePrices(readStorage<Record<string, number>>(STORAGE_KEYS.packagePrices, {}));

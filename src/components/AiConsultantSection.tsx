@@ -35,7 +35,7 @@ export function AiConsultantSection({
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [lastPrompt, setLastPrompt] = useState<string | null>(null);
-  const endRef = useRef<HTMLDivElement>(null);
+  const chatListRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMessages((prev) => {
@@ -47,8 +47,12 @@ export function AiConsultantSection({
   }, [copy.greeting]);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [messages, isLoading]);
+    if (messages.length <= 1 && !isLoading) return;
+    const container = chatListRef.current;
+    if (container) {
+      container.scrollTo({ top: container.scrollHeight, behavior: "smooth" });
+    }
+  }, [messages.length, isLoading]);
 
   const buildCatalogSummary = () => {
     const svcLines = services.map(
@@ -224,7 +228,10 @@ export function AiConsultantSection({
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-4">
+            <div
+              ref={chatListRef}
+              className="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-4"
+            >
               {messages.map((msg, idx) => {
                 const isUser = msg.role === "user";
                 const suggested = msg.recommendedServiceId
@@ -292,7 +299,6 @@ export function AiConsultantSection({
                 </div>
               )}
 
-              <div ref={endRef} />
             </div>
 
             <form
