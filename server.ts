@@ -56,7 +56,6 @@ app.post("/api/consult", async (req, res) => {
       });
     }
 
-    const activeLang = language === "hinglish" ? "hinglish" : "en";
     const resolvedShop = typeof shopName === "string" && shopName.trim() ? shopName.trim() : "Shaan Unisex Salon";
     const resolvedStylist = typeof stylistName === "string" && stylistName.trim() ? stylistName.trim() : "Samshad Bhai";
     const resolvedLocation =
@@ -68,11 +67,7 @@ app.post("/api/consult", async (req, res) => {
 You are the senior Hair & Style Consultant at "${resolvedShop}", a luxury unisex salon located at ${resolvedLocation}, led by master stylist ${resolvedStylist}.
 
 Language rule:
-${
-  activeLang === "hinglish"
-    ? "- Reply naturally in warm, polished Mumbai Hinglish (Hindi written in English script mixed naturally with clean English salon terms like 'balayage', 'skin fade', 'keratin', 'bridal glam', 'appointment'). Sound respectful, sharp, and genuinely helpful—not cartoonish."
-    : "- Reply in refined, warm, concise English tailored to Mumbai clients."
-}
+- Reply in refined, warm, concise English tailored to Mumbai clients.
 
 Guidelines:
 1. Give practical, flattering recommendations tailored to the user's hair texture, face shape, occasion (wedding, Eid, festive, college, office), or grooming goal.

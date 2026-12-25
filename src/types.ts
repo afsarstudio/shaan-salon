@@ -87,3 +87,18 @@ export interface ChatMessage {
   content: string;
   recommendedServiceId?: string;
 }
+
+export interface StylistProfile {
+  id: string;
+  name: string;
+  isOwner?: boolean;
+  role: LocalizedText;
+  experienceTag: LocalizedText;
+  bio: LocalizedText;
+  specializations: { en: string[]; hinglish: string[] };
+  availabilityNote: LocalizedText;
+  bookingStylistValue: string;
+  recommendedServiceId: string;
+  image: string;
+  imageAlt: string;
+}

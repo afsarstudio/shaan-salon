@@ -210,7 +210,7 @@ export function AiConsultantSection({
                     {shopConfig.ownerStylist} Style Desk
                   </p>
                   <p className="text-xs text-[#A9A49A] truncate">
-                    {language === "hinglish" ? "Hinglish mode · Instant advice" : "English mode · Instant advice"}
+                    Instant style advice
                   </p>
                 </div>
               </div>

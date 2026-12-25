@@ -31,6 +31,7 @@ interface BookingModalProps {
   services: ServiceItem[];
   packages: ComboPackage[];
   initialSelection: BookingSelection | null;
+  initialStylistName?: string | null;
   onBookingCreated: (booking: DemoBooking) => void;
 }
 
@@ -42,6 +43,7 @@ export function BookingModal({
   services,
   packages,
   initialSelection,
+  initialStylistName,
   onBookingCreated,
 }: BookingModalProps) {
   const isHi = language === "hinglish";
@@ -65,7 +67,9 @@ export function BookingModal({
       setError("");
       setConfirmed(null);
       setCopiedId(false);
-      setStylist(`${shopConfig.ownerStylist} (Founder & Master Stylist)`);
+      setStylist(
+        initialStylistName || `${shopConfig.ownerStylist} (Founder & Master Stylist)`
+      );
       if (!date) setDate(todayISO);
       if (initialSelection) {
         setSelection(initialSelection);
@@ -75,7 +79,7 @@ export function BookingModal({
         setStep(1);
       }
     }
-  }, [isOpen, initialSelection, shopConfig.ownerStylist, todayISO, date]);
+  }, [isOpen, initialSelection, initialStylistName, shopConfig.ownerStylist, todayISO, date]);
 
   const stylistOptions = [
     `${shopConfig.ownerStylist} (Founder & Master Stylist)`,

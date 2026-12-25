@@ -9,6 +9,9 @@ import globalColorImg from "../assets/images/service_global_color_1798129622539.
 import hairBotoxImg from "../assets/images/service_hair_botox_1798129619666.jpg";
 import royalBridalSuiteImg from "../assets/images/package_royal_bridal_1798129620237.jpg";
 import groomLoungeImg from "../assets/images/package_groom_lounge_1798129622081.jpg";
+import stylistSamshadImg from "../assets/images/stylist_samshad_director_1798198150563.jpg";
+import stylistFarhanImg from "../assets/images/stylist_farhan_grooming_1798198150046.jpg";
+import stylistZoyaImg from "../assets/images/stylist_zoya_bridal_1798198149555.jpg";
 import {
   ComboPackage,
   DemoBooking,
@@ -16,6 +19,7 @@ import {
   ServiceCategory,
   ServiceItem,
   ShopConfig,
+  StylistProfile,
   TestimonialItem,
 } from "../types";
 
@@ -360,6 +364,94 @@ export const INITIAL_DEMO_BOOKINGS: DemoBooking[] = [
   },
 ];
 
+export const MASTER_STYLISTS: StylistProfile[] = [
+  {
+    id: "stylist-samshad",
+    name: "Samshad Bhai",
+    isOwner: true,
+    role: {
+      en: "Founder & Creative Director",
+      hinglish: "Founder & Master Hair Director",
+    },
+    experienceTag: {
+      en: "12+ Yrs Experience",
+      hinglish: "12+ Saal ka Tajurba",
+    },
+    bio: {
+      en: "Renowned across Mumbra and Thane for face-framing precision cuts, corrective color rescues, and effortless luxury transformations.",
+      hinglish: "Mumbra aur Thane me face-shape ke hisab se precision cuts, color corrections aur premium hair transformations ke liye mashhoor.",
+    },
+    specializations: {
+      en: ["Precision Cuts", "Color Correction", "Keratin Specialist"],
+      hinglish: ["Precision Cuts", "Color Correction", "Keratin Specialist"],
+    },
+    availabilityNote: {
+      en: "Mon – Sun · Prior slot recommended",
+      hinglish: "Rozana · Slot book karke aayein",
+    },
+    bookingStylistValue: "Samshad Bhai (Founder & Master Stylist)",
+    recommendedServiceId: "precision-cut-women",
+    image: stylistSamshadImg,
+    imageAlt: "Master hairstylist Samshad Bhai holding brushed gold shears in dark studio",
+  },
+  {
+    id: "stylist-farhan",
+    name: "Farhan Khan",
+    role: {
+      en: "Senior Fade & Grooming Specialist",
+      hinglish: "Senior Fade & Beard Artist",
+    },
+    experienceTag: {
+      en: "8+ Yrs Experience",
+      hinglish: "8+ Saal ka Tajurba",
+    },
+    bio: {
+      en: "Known for razor-clean skin fades, symmetrical beard sculpting, and camera-ready Dulha grooming tailored for every wedding event.",
+      hinglish: "Sharp skin fade, symmetrical beard sculpting aur shaadi-reception ke liye camera-ready Dulha makeover ke expert.",
+    },
+    specializations: {
+      en: ["Skin & Taper Fades", "Beard Sculpting", "Groom Makeovers"],
+      hinglish: ["Skin & Taper Fades", "Beard Sculpting", "Dulha Makeover"],
+    },
+    availabilityNote: {
+      en: "Tue – Sun · 11 AM – 10 PM",
+      hinglish: "Tue – Sun · 11 AM – 10 PM",
+    },
+    bookingStylistValue: "Farhan Khan (Fade & Beard Specialist)",
+    recommendedServiceId: "mens-fade-beard",
+    image: stylistFarhanImg,
+    imageAlt: "Senior men's grooming specialist Farhan Khan inside obsidian barber lounge",
+  },
+  {
+    id: "stylist-zoya",
+    name: "Zoya Shaikh",
+    role: {
+      en: "Bridal & Balayage Color Lead",
+      hinglish: "Bridal & Balayage Lead Artist",
+    },
+    experienceTag: {
+      en: "9+ Yrs Experience",
+      hinglish: "9+ Saal ka Tajurba",
+    },
+    bio: {
+      en: "Creates luminous long-wear Nikah HD makeup and seamless honey-caramel balayage shades crafted specifically for Indian skin tones.",
+      hinglish: "Long-lasting Nikah HD bridal makeup aur Indian skin tone ke hisab se seamless caramel balayage colour specialist.",
+    },
+    specializations: {
+      en: ["Bridal HD Glam", "Honey Balayage", "Hair Botox"],
+      hinglish: ["Bridal HD Glam", "Honey Balayage", "Hair Botox"],
+    },
+    availabilityNote: {
+      en: "Wed – Mon · Private bridal suite",
+      hinglish: "Wed – Mon · Private bridal suite",
+    },
+    bookingStylistValue: "Zoya Shaikh (Bridal & Hair Color Lead)",
+    recommendedServiceId: "bridal-hd-makeup",
+    image: stylistZoyaImg,
+    imageAlt: "Senior bridal and hair colorist Zoya Shaikh inside luxury salon studio",
+  },
+];
+
 export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: "rev-1",
@@ -525,7 +617,7 @@ export const UI_COPY: Record<
       includedLabel: "What's included",
     },
     ai: {
-      kicker: "03. Personal Style Advice",
+      kicker: "04. Personal Style Advice",
       title: "Ask our AI Hair & Style Consultant.",
       subtitle:
         "Tell us your hair texture, face shape, or upcoming wedding/Eid event. Get honest cut, color, or grooming advice aligned with our Mumbra menu.",
@@ -556,12 +648,12 @@ export const UI_COPY: Record<
       retryLabel: "Please try again.",
     },
     reviews: {
-      kicker: "04. Client Voices",
+      kicker: "05. Client Voices",
       title: "Trusted across Kausa, Amrut Nagar & Shilphata.",
       subtitle: "Real appointments from families, grooms, brides, and regulars around Mumbra.",
     },
     visit: {
-      kicker: "05. Visit the Salon",
+      kicker: "06. Visit the Salon",
       title: "Minutes from Mumbra Station, designed for calm.",
       subtitle:
         "Walk in or book an appointment slot for zero wait time. Private bridal room available on prior confirmation.",
@@ -627,7 +719,7 @@ export const UI_COPY: Record<
       includedLabel: "Isme kya shamil hai",
     },
     ai: {
-      kicker: "03. Free Style Salah",
+      kicker: "04. Free Style Salah",
       title: "Apne AI Hair & Style Consultant se poochein.",
       subtitle:
         "Apna hair type, face shape ya aane wala function batayein. Hum aapko Mumbra menu ke hisab se best cut, colour aur package suggest karenge.",
@@ -658,12 +750,12 @@ export const UI_COPY: Record<
       retryLabel: "Dobara koshish karein.",
     },
     reviews: {
-      kicker: "04. Client Reviews",
+      kicker: "05. Client Reviews",
       title: "Kausa, Amrut Nagar aur Shilphata ka bharosa.",
       subtitle: "Hamare real Mumbra guests, dulhe, brides aur regular clients ka experience.",
     },
     visit: {
-      kicker: "05. Salon Aayein",
+      kicker: "06. Salon Aayein",
       title: "Mumbra Station se sirf kuch minute door.",
       subtitle:
         "Seedha walk-in karein ya zero waiting ke liye pehle se appointment book karein. Private bridal suite booking par available hai.",

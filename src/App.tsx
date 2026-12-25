@@ -28,6 +28,7 @@ import {
   DEFAULT_SHOP_CONFIG,
   HERO_IMAGE,
   INITIAL_DEMO_BOOKINGS,
+  MASTER_STYLISTS,
   TESTIMONIALS,
   UI_COPY,
 } from "./data/salonData";
@@ -40,6 +41,7 @@ import {
 } from "./utils/format";
 import { SalonImage } from "./components/SalonImage";
 import { AiConsultantSection } from "./components/AiConsultantSection";
+import { MasterStylistsSection } from "./components/MasterStylistsSection";
 import { VisitMumbraSection } from "./components/VisitMumbraSection";
 
 const BookingModal = lazy(() =>
@@ -50,7 +52,6 @@ const DemoCustomizerDrawer = lazy(() =>
 );
 
 const STORAGE_KEYS = {
-  lang: "shaan_mumbra_lang_v1",
   shop: "shaan_mumbra_shop_v1",
   servicePrices: "shaan_mumbra_svc_prices_v1",
   packagePrices: "shaan_mumbra_pkg_prices_v1",
@@ -60,7 +61,7 @@ const STORAGE_KEYS = {
 const CATEGORIES: ServiceCategory[] = ["all", "hair", "color", "mens", "bridal"];
 
 export default function App() {
-  const [language, setLanguage] = useState<Language>("en");
+  const language: Language = "en";
   const [shopConfig, setShopConfig] = useState<ShopConfig>(DEFAULT_SHOP_CONFIG);
   const [servicePrices, setServicePrices] = useState<Record<string, number>>({});
   const [packagePrices, setPackagePrices] = useState<Record<string, number>>({});
@@ -71,12 +72,11 @@ export default function App() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [bookingSelection, setBookingSelection] = useState<BookingSelection | null>(null);
+  const [bookingStylistName, setBookingStylistName] = useState<string | null>(null);
   const [isCustomizerOpen, setIsCustomizerOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const savedLang = readStorage<Language>(STORAGE_KEYS.lang, "en");
-    setLanguage(savedLang === "hinglish" ? "hinglish" : "en");
     setShopConfig({ ...DEFAULT_SHOP_CONFIG, ...readStorage<Partial<ShopConfig>>(STORAGE_KEYS.shop, {}) });
     setServicePrices(readStorage<Record<string, number>>(STORAGE_KEYS.servicePrices, {}));
     setPackagePrices(readStorage<Record<string, number>>(STORAGE_KEYS.packagePrices, {}));
@@ -91,11 +91,6 @@ export default function App() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    if (!hydrated) return;
-    writeStorage(STORAGE_KEYS.lang, language);
-  }, [language, hydrated]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -146,10 +141,32 @@ export default function App() {
 
   const copy = UI_COPY[language];
 
-  const openBooking = (selection: BookingSelection | null = null) => {
+  const openBooking = (
+    selection: BookingSelection | null = null,
+    stylistName: string | null = null
+  ) => {
     setBookingSelection(selection);
+    setBookingStylistName(stylistName);
     setIsMobileMenuOpen(false);
     setIsBookingOpen(true);
+  };
+
+  const handleBookStylist = (stylistValue: string, recommendedServiceId: string) => {
+    const svc = services.find((s) => s.id === recommendedServiceId);
+    if (svc) {
+      openBooking(
+        {
+          id: svc.id,
+          title: svc.name[language],
+          price: svc.price,
+          durationLabel: `${svc.durationMins} mins`,
+          kind: "service",
+        },
+        stylistValue
+      );
+    } else {
+      openBooking(null, stylistValue);
+    }
   };
 
   const handleBookingCreated = (booking: DemoBooking) => {
@@ -169,14 +186,11 @@ export default function App() {
     setServicePrices({});
     setPackagePrices({});
     setBookings(INITIAL_DEMO_BOOKINGS);
-    setLanguage("en");
   };
 
   const generalWhatsAppUrl = buildWhatsAppUrl(
     shopConfig.whatsappNumber,
-    language === "hinglish"
-      ? `Hello ${shopConfig.name}, mujhe Mumbra branch me appointment aur price details jaanni hain.`
-      : `Hello ${shopConfig.name}, I would like to book an appointment at your Mumbra salon.`
+    `Hello ${shopConfig.name}, I would like to book an appointment at your Mumbra salon.`
   );
 
   const navItems = [
@@ -263,31 +277,11 @@ export default function App() {
                 </a>
               ))}
             </nav>
-            <div className="mt-4 pt-4 border-t border-white/[0.08] flex items-center justify-between gap-3">
-              <div className="inline-flex items-center p-1 rounded-full bg-black/60 border border-white/10">
-                <button
-                  type="button"
-                  onClick={() => setLanguage("en")}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap ${
-                    language === "en" ? "gold-btn font-semibold" : "text-[#A9A49A]"
-                  }`}
-                >
-                  English
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLanguage("hinglish")}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap ${
-                    language === "hinglish" ? "gold-btn font-semibold" : "text-[#A9A49A]"
-                  }`}
-                >
-                  Hinglish
-                </button>
-              </div>
+            <div className="mt-4 pt-4 border-t border-white/[0.08]">
               <button
                 type="button"
                 onClick={() => openBooking(null)}
-                className="px-5 py-2 rounded-full text-xs font-semibold gold-btn whitespace-nowrap"
+                className="w-full px-5 py-2.5 rounded-full text-xs font-semibold gold-btn whitespace-nowrap"
               >
                 {copy.nav.bookNow}
               </button>
@@ -323,59 +317,16 @@ export default function App() {
 
           <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8">
             <div className="max-w-3xl">
-              <div className="flex flex-wrap items-center gap-4 mb-6">
-                <p className="text-xs sm:text-sm text-[#F0D8A3] tracking-wide font-medium">
-                  {copy.hero.kicker}
-                </p>
-                <span aria-hidden="true" className="hidden sm:inline text-white/25">·</span>
-                <div
-                  className="inline-flex items-center p-0.5 rounded-full bg-black/65 border border-white/15"
-                  role="group"
-                  aria-label="Language switch"
-                >
-                  {(["en", "hinglish"] as const).map((lng) => {
-                    const active = language === lng;
-                    return (
-                      <button
-                        key={lng}
-                        type="button"
-                        onClick={() => setLanguage(lng)}
-                        className={`relative px-3.5 py-1 rounded-full text-xs font-medium transition-colors whitespace-nowrap ${
-                          active ? "text-[#080809]" : "text-[#D6D1C7] hover:text-white"
-                        }`}
-                      >
-                        {active && (
-                          <motion.span
-                            layoutId="hero-lang-pill"
-                            transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                            className="absolute inset-0 rounded-full gold-btn"
-                          />
-                        )}
-                        <span className="relative z-10">{lng === "en" ? "English" : "Hinglish"}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+              <p className="text-xs sm:text-sm text-[#F0D8A3] tracking-wide font-medium mb-5">
+                {copy.hero.kicker}
+              </p>
 
               <h1 className="font-display text-[clamp(2.6rem,5.4vw,4.75rem)] font-medium leading-[1.03] tracking-[-0.03em] text-[#F6F3EC] text-balance">
-                {language === "hinglish" ? (
-                  <>
-                    Mumbra ka sabse{" "}
-                    <span className="font-editorial-italic text-[#F0D8A3] text-[1.12em] font-medium">
-                      luxury
-                    </span>{" "}
-                    hair & bridal studio.
-                  </>
-                ) : (
-                  <>
-                    Crafted for Mumbra. Styled with{" "}
-                    <span className="font-editorial-italic text-[#F0D8A3] text-[1.12em] font-medium">
-                      timeless
-                    </span>{" "}
-                    luxury.
-                  </>
-                )}
+                Crafted for Mumbra. Styled with{" "}
+                <span className="font-editorial-italic text-[#F0D8A3] text-[1.12em] font-medium">
+                  timeless
+                </span>{" "}
+                luxury.
               </h1>
 
               <p className="text-base sm:text-lg text-[#D6D1C7]/90 leading-relaxed mt-6 max-w-xl">
@@ -426,23 +377,11 @@ export default function App() {
                   {copy.services.kicker}
                 </p>
                 <h2 className="font-display text-4xl sm:text-5xl font-medium tracking-tight text-[#F6F3EC] leading-[1.06] text-balance">
-                  {language === "hinglish" ? (
-                    <>
-                      Signature menu for Mumbai{" "}
-                      <span className="font-editorial-italic text-[#F0D8A3] text-[1.1em]">
-                        style
-                      </span>{" "}
-                      & weather.
-                    </>
-                  ) : (
-                    <>
-                      Curated services built for Mumbai{" "}
-                      <span className="font-editorial-italic text-[#F0D8A3] text-[1.1em]">
-                        weather
-                      </span>
-                      .
-                    </>
-                  )}
+                  Curated services built for Mumbai{" "}
+                  <span className="font-editorial-italic text-[#F0D8A3] text-[1.1em]">
+                    weather
+                  </span>
+                  .
                 </h2>
                 <p className="text-base text-[#A9A49A] leading-relaxed mt-4 max-w-xl">
                   {copy.services.subtitle}
@@ -483,10 +422,7 @@ export default function App() {
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 {filteredServices.map((svc, idx) => {
-                  const waText =
-                    language === "hinglish"
-                      ? `Hello ${shopConfig.name}, mujhe "${svc.name.hinglish}" (${formatINR(svc.price)}) ke liye slot book karna hai.`
-                      : `Hello ${shopConfig.name}, I would like to book "${svc.name.en}" (${formatINR(svc.price)}).`;
+                  const waText = `Hello ${shopConfig.name}, I would like to book "${svc.name.en}" (${formatINR(svc.price)}).`;
 
                   return (
                     <article
@@ -571,23 +507,11 @@ export default function App() {
                 {copy.packages.kicker}
               </p>
               <h2 className="font-display text-4xl sm:text-5xl font-medium tracking-tight text-[#F6F3EC] leading-[1.06] text-balance">
-                {language === "hinglish" ? (
-                  <>
-                    Bridal, dulha & festive{" "}
-                    <span className="font-editorial-italic text-[#F0D8A3] text-[1.1em]">
-                      combos
-                    </span>
-                    .
-                  </>
-                ) : (
-                  <>
-                    Bridal, groom & festive{" "}
-                    <span className="font-editorial-italic text-[#F0D8A3] text-[1.1em]">
-                      collections
-                    </span>
-                    .
-                  </>
-                )}
+                Bridal, groom & festive{" "}
+                <span className="font-editorial-italic text-[#F0D8A3] text-[1.1em]">
+                  collections
+                </span>
+                .
               </h2>
               <p className="text-base text-[#A9A49A] leading-relaxed mt-4">
                 {copy.packages.subtitle}
@@ -598,10 +522,7 @@ export default function App() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
               {flagshipPackages.map((pkg, idx) => {
                 const savings = Math.max(0, pkg.originalPrice - pkg.offerPrice);
-                const waPkgText =
-                  language === "hinglish"
-                    ? `Hello ${shopConfig.name}, mujhe "${pkg.title.hinglish}" (${formatINR(pkg.offerPrice)}) package ke baare me details aur booking slot chahiye.`
-                    : `Hello ${shopConfig.name}, I am interested in the "${pkg.title.en}" package (${formatINR(pkg.offerPrice)}). Please share availability.`;
+                const waPkgText = `Hello ${shopConfig.name}, I am interested in the "${pkg.title.en}" package (${formatINR(pkg.offerPrice)}). Please share availability.`;
 
                 return (
                   <motion.article
@@ -697,10 +618,7 @@ export default function App() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {comboPackages.map((pkg, idx) => {
                 const savings = Math.max(0, pkg.originalPrice - pkg.offerPrice);
-                const waPkgText =
-                  language === "hinglish"
-                    ? `Hello ${shopConfig.name}, mujhe "${pkg.title.hinglish}" (${formatINR(pkg.offerPrice)}) combo book karna hai.`
-                    : `Hello ${shopConfig.name}, I would like to book the "${pkg.title.en}" combo (${formatINR(pkg.offerPrice)}).`;
+                const waPkgText = `Hello ${shopConfig.name}, I would like to book the "${pkg.title.en}" combo (${formatINR(pkg.offerPrice)}).`;
 
                 return (
                   <motion.article
@@ -785,6 +703,14 @@ export default function App() {
           </div>
         </section>
 
+        {/* Master Stylists Showcase */}
+        <MasterStylistsSection
+          language={language}
+          shopConfig={shopConfig}
+          stylists={MASTER_STYLISTS}
+          onBookStylist={handleBookStylist}
+        />
+
         {/* AI Hair & Style Consultant */}
         <AiConsultantSection
           language={language}
@@ -802,23 +728,11 @@ export default function App() {
                 {copy.reviews.kicker}
               </p>
               <h2 className="font-display text-4xl sm:text-5xl font-medium tracking-tight text-[#F6F3EC] leading-[1.06] text-balance">
-                {language === "hinglish" ? (
-                  <>
-                    Mumbra ka sabse{" "}
-                    <span className="font-editorial-italic text-[#F0D8A3] text-[1.1em]">
-                      bharosemand
-                    </span>{" "}
-                    salon.
-                  </>
-                ) : (
-                  <>
-                    Loved across Kausa &{" "}
-                    <span className="font-editorial-italic text-[#F0D8A3] text-[1.1em]">
-                      Amrut Nagar
-                    </span>
-                    .
-                  </>
-                )}
+                Loved across Kausa &{" "}
+                <span className="font-editorial-italic text-[#F0D8A3] text-[1.1em]">
+                  Amrut Nagar
+                </span>
+                .
               </h2>
               <p className="text-base text-[#A9A49A] leading-relaxed mt-4">
                 {copy.reviews.subtitle}
@@ -883,6 +797,12 @@ export default function App() {
                 {item.label}
               </a>
             ))}
+            <a
+              href="#stylists"
+              className="hover:text-[#F6F3EC] transition-colors whitespace-nowrap"
+            >
+              Stylists
+            </a>
             <button
               type="button"
               onClick={() => setIsCustomizerOpen(true)}
@@ -934,6 +854,7 @@ export default function App() {
             services={services}
             packages={packages}
             initialSelection={bookingSelection}
+            initialStylistName={bookingStylistName}
             onBookingCreated={handleBookingCreated}
           />
         </Suspense>
