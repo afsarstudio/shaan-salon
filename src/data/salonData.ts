@@ -28,8 +28,8 @@ export const HERO_IMAGE = heroSalonImg;
 export const DEFAULT_SHOP_CONFIG: ShopConfig = {
   name: "Shaan Unisex Salon",
   ownerStylist: "Samshad Bhai",
-  phone: "+91 98201 23456",
-  whatsappNumber: "919820123456",
+  phone: "+91 91986 97969",
+  whatsappNumber: "919198697969",
   addressLine1: "Shop 4 & 5, Ground Floor, Amrut Nagar Main Road",
   addressLine2: "Near Kausa Circle, Old Mumbai–Pune Highway, Mumbra",
   landmark: "5 mins from Mumbra Railway Station · Opp. Kausa Talao",

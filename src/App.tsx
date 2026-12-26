@@ -92,7 +92,7 @@ function getRouteFromHash(): PageRoute {
 }
 
 const STORAGE_KEYS = {
-  shop: "shaan_mumbra_shop_v1",
+  shop: "shaan_mumbra_shop_v2",
   servicePrices: "shaan_mumbra_svc_prices_v1",
   packagePrices: "shaan_mumbra_pkg_prices_v1",
   bookings: "shaan_mumbra_bookings_v1",

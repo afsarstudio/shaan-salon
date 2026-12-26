@@ -24,7 +24,7 @@ export function normalizeWhatsAppDigits(raw: string): string {
   const digits = cleanPhoneDigits(raw);
   if (digits.length === 10) return `91${digits}`;
   if (digits.length >= 11) return digits;
-  return "919820123456";
+  return "919198697969";
 }
 
 export function buildWhatsAppUrl(rawNumber: string, message: string): string {
